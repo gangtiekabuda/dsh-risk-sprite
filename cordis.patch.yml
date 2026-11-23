@@ -1,0 +1,7 @@
+- insert:
+    - id: risk-sprite
+      name: dsh-risk-sprite
+      config:
+        maxSessions: 0
+        maxRecords: 0
+        staleAfterMs: 30000

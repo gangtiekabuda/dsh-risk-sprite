@@ -1,0 +1,103 @@
+{
+  "name": "dsh-risk-sprite",
+  "version": "0.4.4",
+  "description": "大肥鱼 · 风险精灵：为本机 Agent 的每次工具调用打风险分，并在一条连续圆环上回放整段会话；本地 TextCNN 推理，无需联网、显卡或额外 API Key。",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=24"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "models/neural/neural-model.json",
+    "models/neural/evaluation.json",
+    "models/neural/training-log.json",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "docs/MODEL_CARD.md",
+    "docs/ACCEPTANCE.md",
+    "docs/CHANGES-0.3.0.md",
+    "docs/CHANGES-0.3.1.md",
+    "docs/CHANGES-0.3.2.md",
+    "docs/CHANGES-0.3.3.md",
+    "docs/CHANGES-0.4.0.md",
+    "docs/CHANGES-0.4.1.md",
+    "docs/CHANGES-0.4.2.md",
+    "docs/CHANGES-0.4.3.md",
+    "docs/CHANGES-0.4.4.md",
+    "docs/THIRD_PARTY_ASSETS.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "4.0.5-alpha.2"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.1-alpha.3",
+    "@deepseek-ai/cordis": "4.0.5-alpha.2",
+    "@deepseek-ai/dsh-client-connection": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-client-locale": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-client-store": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-client-ui-layout": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-host-webserver": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-llm": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-system-prompt": "0.2.1-alpha.3",
+    "@deepseek-ai/dsh-tools": "0.2.1-alpha.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.7",
+    "esbuild": "^0.25.0",
+    "prettier": "3.6.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "^5.9.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "demo:build": "node scripts/build.mjs --demo"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "risk",
+    "observability",
+    "agent",
+    "trajectory",
+    "desktop-pet"
+  ],
+  "author": {
+    "name": "Risk Sprite contributors"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

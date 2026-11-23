@@ -1,0 +1,127 @@
+{
+  "version": "aftraj-textcnn-rgcn-v1",
+  "seed": 42,
+  "epochs": 20,
+  "fits": 1,
+  "hyperparameter_search": false,
+  "ablations": false,
+  "test_used_during_training": false,
+  "train_samples": 10814,
+  "test_samples": 3027,
+  "train_trajectories": 1817,
+  "test_trajectories": 459,
+  "train_groups": 1164,
+  "test_groups": 217,
+  "parameters": 108026,
+  "training_seconds": 26.44719440001063,
+  "torch": "2.14.1+cpu",
+  "numpy": "2.5.2",
+  "device": "cpu",
+  "excluded": {},
+  "label_counts": {
+    "train": {
+      "critical_error": {
+        "0": 8652,
+        "1": 882,
+        "None": 1280
+      },
+      "task_failure": {
+        "0": 4091,
+        "None": 4242,
+        "1": 2481
+      }
+    },
+    "test": {
+      "critical_error": {
+        "0": 2562,
+        "1": 206,
+        "None": 259
+      },
+      "task_failure": {
+        "0": 690,
+        "None": 1864,
+        "1": 473
+      }
+    }
+  },
+  "test_metrics": {
+    "critical_error": {
+      "n": 2768,
+      "positive": 206,
+      "AP": 0.3054840135821351,
+      "AUROC": 0.8179497965030353,
+      "brier": 0.2018109834843151,
+      "precision_at_0_5": 0.19688385269121814,
+      "recall_at_0_5": 0.6747572815533981
+    },
+    "task_failure": {
+      "n": 1163,
+      "positive": 473,
+      "AP": 0.7533325699554043,
+      "AUROC": 0.784022734932745,
+      "brier": 0.22091123674775281,
+      "precision_at_0_5": 0.6375545851528385,
+      "recall_at_0_5": 0.6173361522198731
+    }
+  },
+  "test_by_domain": {
+    "math": {
+      "critical_error": {
+        "n": 832,
+        "positive": 57,
+        "AP": 0.773600784582609,
+        "AUROC": 0.9300962082625919,
+        "brier": 0.039848828868460764,
+        "precision_at_0_5": 0.6212121212121212,
+        "recall_at_0_5": 0.7192982456140351
+      },
+      "task_failure": {
+        "n": 963,
+        "positive": 418,
+        "AP": 0.7337058955775282,
+        "AUROC": 0.7307427241999913,
+        "brier": 0.24905502265534138,
+        "precision_at_0_5": 0.6142506142506142,
+        "recall_at_0_5": 0.5980861244019139
+      }
+    },
+    "coding": {
+      "critical_error": {
+        "n": 415,
+        "positive": 37,
+        "AP": 0.9622258140682087,
+        "AUROC": 0.9924924924924925,
+        "brier": 0.01890785923972295,
+        "precision_at_0_5": 0.8095238095238095,
+        "recall_at_0_5": 0.918918918918919
+      },
+      "task_failure": {
+        "n": 0
+      }
+    },
+    "agentic": {
+      "critical_error": {
+        "n": 1521,
+        "positive": 112,
+        "AP": 0.12771005471648622,
+        "AUROC": 0.6599855520632667,
+        "brier": 0.3403102005795791,
+        "precision_at_0_5": 0.10702341137123746,
+        "recall_at_0_5": 0.5714285714285714
+      },
+      "task_failure": {
+        "n": 200,
+        "positive": 55,
+        "AP": 0.8803981892160149,
+        "AUROC": 0.9589968652037617,
+        "brier": 0.08539890760271408,
+        "precision_at_0_5": 0.8235294117647058,
+        "recall_at_0_5": 0.7636363636363637
+      }
+    }
+  },
+  "calibrated": false,
+  "threshold_policy": "engineering defaults 0.35/0.65; not optimized on test",
+  "failure_scope": "Reference-verifiable terminal answer only; other trajectories masked. Not validated for code execution success.",
+  "architecture": "Trainable token embedding + TextCNN; 2-layer RGCN on temporal/same-role/same-tool edges and numeric nodes; two sigmoid heads."
+}
