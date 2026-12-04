@@ -4,7 +4,7 @@
 
 A whale companion for DeepSeek Harness that follows your current chat, replays every retained tool call on a continuous ring, and highlights reported execution errors and possible goal conflicts. Scoring runs locally with bundled model weights.
 
-[简体中文](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Model card](docs/MODEL_CARD.md)
+[简体中文](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Install
 
@@ -84,13 +84,3 @@ Brief polling snapshots omit full inputs and outputs while retaining readable bi
 Archives created by older versions may already contain truncated or missing data. New summaries can be derived from what remains; previously discarded content cannot be recovered. No historical data is rewritten by this release.
 
 Advanced configuration supports `maxSessions`, `maxRecords` (both default to `0`, meaning unlimited), `staleAfterMs` (default `30000`), and `historyPath`. See [the server entry](src/index.ts).
-
-## Model and attribution
-
-The bundled AFTraj TextCNN + relational graph model is experimental and uncalibrated. A green step does not establish safety or successful task completion. See [the model card](docs/MODEL_CARD.md) for archived evaluation results and deployment limits. Version 0.4.7 changes presentation and explicit English intent rules; it does not retrain or replace model weights.
-
-Plugin code is licensed under **MIT**. Bundled character videos and extracted PNG poses have separate upstream terms: **noncommercial use and attribution for public derivatives**. The MIT grant does not cover those assets. See [LICENSE](LICENSE) and [asset provenance](docs/THIRD_PARTY_ASSETS.md).
-
-- Character: [PC2005-cloud / dsh-pet](https://github.com/PC2005-cloud/dsh-pet), version 0.4.9.
-- Earlier widget layout reference: [MeteorNOX / DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget).
-- Dataset attribution: Boxuan Zhang et al., _AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems_, [AFTraj](https://huggingface.co/datasets/ZBox008003/AFTraj). Raw dataset records are not bundled.
