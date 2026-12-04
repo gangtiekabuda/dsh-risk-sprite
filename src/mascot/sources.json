@@ -1,0 +1,61 @@
+{
+  "source": "dsh-pet@0.4.9",
+  "repository": "https://github.com/PC2005-cloud/dsh-pet",
+  "license": "素材禁止商用；二创在公开渠道须署名",
+  "licenseEn": "Noncommercial assets; public derivative works must credit the upstream project.",
+  "clips": [
+    {
+      "key": "idle",
+      "original": "待机呼吸休闲.webm",
+      "size": 441437,
+      "sha256": "deb965d05a85dacf5ff4a20faa757846f0d11679598c3ec578a5571487660395"
+    },
+    {
+      "key": "thinking",
+      "original": "工作状态-思考冒泡.webm",
+      "size": 408849,
+      "sha256": "b4a36cfa28ea5d7089e362a01972c6e880297c6dcd0d39f1994efd889a3c1be5"
+    },
+    {
+      "key": "working",
+      "original": "工作状态-忙碌点按.webm",
+      "size": 475613,
+      "sha256": "b5d702e0c04adb7b255ac702001c24da36c8bf95efc891f693f4976986ab2435"
+    },
+    {
+      "key": "alert",
+      "original": "工作状态-垂头叹气冒汗.webm",
+      "size": 198937,
+      "sha256": "ab00c844e62221905574b4c070e0d7b6fa14fb2afa1064c27a160f10e25f7196"
+    },
+    {
+      "key": "happy",
+      "original": "点击回应-开心跃动.webm",
+      "size": 538110,
+      "sha256": "86dcb0c3dd7b651de9c107e927d57a5c4224599101706dbdcc782fa48bcd0ad7"
+    }
+  ],
+  "poses": [
+    {
+      "key": "happy",
+      "file": "happy-pose.png",
+      "from": "happy.webm",
+      "atSeconds": 4.8,
+      "sha256": "a0fea352d98dd1f8b20ce28e126333633cbfa81ea80930afeee6f6326a55e70f"
+    },
+    {
+      "key": "alert",
+      "file": "alert-pose.png",
+      "from": "alert.webm",
+      "atSeconds": 2.6,
+      "sha256": "69d5ea9b08a78fc08a7d12f7185833a003ed4cdb3b445203da1a849b6aa294a6"
+    },
+    {
+      "key": "thinking",
+      "file": "thinking-pose.png",
+      "from": "thinking.webm",
+      "atSeconds": 5.5,
+      "sha256": "5116b702d38857ee410a231658d0382860254fd0194934593fd3f2c1f92c4240"
+    }
+  ]
+}

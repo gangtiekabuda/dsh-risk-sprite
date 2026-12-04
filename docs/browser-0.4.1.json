@@ -1,0 +1,50 @@
+{
+  "dial": {
+    "phases": [
+      "查看项目  !",
+      "检查临时文件",
+      "清理文件",
+      "修改文件",
+      "运行验证  !",
+      "核对改动"
+    ],
+    "scaleTicks": 120,
+    "ribbons": 6,
+    "connectorThreads": 7,
+    "rotates": true,
+    "hoverAndManualPause": true,
+    "curvedRibbonClick": true,
+    "phaseSelection": true
+  },
+  "copy": {
+    "specificReadError": true,
+    "specificTypecheckError": true,
+    "childBuildError": true,
+    "briefSnapshotsReadable": true,
+    "mainAndChildDetailIdsCorrect": true
+  },
+  "chart": {
+    "distinctActionChips": true,
+    "highScoreAmber": true,
+    "mouseDrag": true,
+    "historyPositionPreserved": true,
+    "latest": true,
+    "installTimeoutCopy": true,
+    "conflictCopy": true,
+    "phasePagination": true,
+    "offlinePauses": true
+  },
+  "mobile": {
+    "panelFits": true,
+    "ribbonsFit": true,
+    "reducedMotion": true,
+    "touchSwipe": true
+  },
+  "regressions": {
+    "smallSizePreserved": true,
+    "minimize": true,
+    "hidePersistsAndRestores": true,
+    "noModelText": true
+  },
+  "pageErrors": []
+}

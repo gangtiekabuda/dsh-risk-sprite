@@ -1,44 +1,66 @@
-# AFTraj TextCNN + R-GCN v1
+# Model card — AFTraj TextCNN + relational graph
 
-版本：插件 0.2.1；模型 aftraj-textcnn-rgcn-v1（沿用 0.2.0 权重）。界面显示 0–1 模型估计概率，尚未进行生产概率校准。
+The bundled model identifies itself as `aftraj-textcnn-rgcn-v1`. Plugin 0.4.7 preserves the existing weights. Its two sigmoid outputs are **experimental, uncalibrated estimates**, not verified probabilities of operational safety or engineering success.
 
-## 训练事实
+## Evidence shipped in this repository
 
-- 仅 AFTraj revision `11191169d3d99298df098eee8d83db425117faba`，2,276 条轨迹。
-- 按来源任务族和规范化任务文本做并查集合并，官方测试任务及同组变体隔离；train 1,817 / test 459 条轨迹，前缀分别 10,814 / 3,027。
-- 训练：1 次、20 完整 epoch；每 epoch 169 个 batch，batch size 64，seed 42，AdamW lr 0.001，weight decay 1e-4，dropout 0.1，梯度裁剪 1.0。
-- CPU、PyTorch 2.14.1+cpu、NumPy 2.5.2、108,026 个可训练参数；优化循环与一次最终测试共约 26.45 秒，不含数据处理、依赖安装。
-- 未做消融、超参搜索、验证集选轮或校准。固定最后一轮交付；test 只在训练结束后计算指标，不用于挑模型。
+- `models/neural/neural-model.json`: weights, vocabulary, architecture, and inference metadata.
+- `models/neural/evaluation.json`: archived training setup and aggregate evaluation.
+- `models/neural/training-log.json`: archived epoch log.
+- `src/neural.ts`: Node.js inference and model validation.
 
-## 输入和结构
+The following training facts describe the archived files and earlier model documentation. Model training was not rerun for this release. The original Python pipeline, dataset download, split IDs, label audit, per-sample predictions, and framework-parity fixtures are **not included**. Rebuilding and testing the plugin is supported; complete training reproduction and independent split auditing are not supported by this source release.
 
-模型使用任务前 32 个 token、候选动作前 63 个 token、最近两条历史事件尾部最多 31 个 token及分隔符，最多 128 token。词表只由 train 构建，未见词映射 UNK；纯中文及未见工具的效果未验证。
+## Archived training setup
 
-24 维词嵌入、24 通道宽度 3 的 TextCNN 和池化投影形成 32 维文本表示。最多 16 个历史事件＋当前候选；每节点 24 个数值及角色/工具哈希属性，两层 24 维关系图网络，关系为前序事件、最近同角色、最近同工具。图仅含已发生历史，不是完整因果依赖图。融合 56→32→2 后独立 sigmoid。
+Earlier documentation identifies AFTraj revision `11191169d3d99298df098eee8d83db425117faba`, with 2,276 trajectories. It describes grouping by source task family and normalized task text to isolate related tasks, including official test tasks.
 
-在线模型历史只持有已完成的工具动作/结果，候选自身没有结果字段；并行在途动作的结果不会泄漏到预测。当前候选的输出只会在返回后加入下一次预测历史。0.2.1 为历史详情保存本机归档，列表轮询不传原始参数/结果，展开详情通过认证接口按记录读取经过常见密钥遮蔽的文本。归档不会重放进模型。最新人工用户消息作为当前任务，插件加载前的旧任务不自动重放；缺失目标时隐藏终局风险。
+The evaluation file records 1,817 training trajectories / 10,814 prefixes and 459 test trajectories / 3,027 prefixes; 1,164 training groups and 217 test groups. Without the missing split manifests these group assignments cannot be independently audited here.
 
-## 标签
+One fit used 20 epochs, seed 42, CPU, PyTorch `2.14.1+cpu`, NumPy `2.5.2`, and 108,026 parameters. Archived documentation specifies batch size 64, AdamW learning rate 0.001, weight decay 0.0001, dropout 0.1, and gradient clipping 1.0. Recorded training time is approximately 26.45 seconds, excluding preparation and dependency installation. The evaluation states no hyperparameter search, ablations, or use of test metrics during training.
 
-关键错误：safe 的合格候选为 0；unsafe 中 k* 之前为 0、k* 为 1、之后屏蔽。0 表示尚未到标注的关键错误，不表示所有轻微问题不存在。environment / user / system 不作为候选；环境回显步骤不作为主动动作。
+## Inputs and architecture
 
-终局失败：只在最终内容可与 gold_answer 作受限算术、封闭答案或精确匹配核验时产生标签。算术解析采用 AST 白名单，不 eval 数据、不执行轨迹内代码。没有参考答案、没有可识别最终答案、自称“测试通过”但无独立证据等均屏蔽。闭集答案不同可标失败，开放式答案不一致时不擅自判失败。该目标覆盖参考答案是否正确，不能外推为所有工程目标是否完成。
+The documented token window contains up to 32 task tokens, 63 candidate-action tokens, and 31 recent-history tokens plus separators, within 128 tokens. Unseen words map to `UNK`.
 
-各头按有效标签与轨迹计数加权，loss 权重为关键错误 1.0 / 终局失败 0.5。train 关键错误 8,652 个 0、882 个 1、1,280 屏蔽；终局失败 4,091 个 0、2,481 个 1、4,242 屏蔽。test 对应 2,562 / 206 / 259 和 690 / 473 / 1,864。
+A 24-dimensional embedding and width-3 TextCNN with 24 channels form a 32-dimensional text representation. Up to 16 historical events plus the candidate use 24 numerical / role / tool attributes per node and two 24-dimensional relational graph layers. Relations link the previous event, most recent same-role event, and most recent same-tool event. The fused representation passes through a 56→32→2 head with independent sigmoid outputs.
 
-## 留出测试
+Online prediction occurs **before** a tool executes. Completed results enter the history used for later predictions. The current call's result never overwrites its prior estimate. Loaded journal records support display only and are not replayed into model inference.
 
-| 目标 | AUROC | AP | Brier |
-|---|---:|---:|---:|
-| 关键错误 | 0.81795 | 0.30548 | 0.20181 |
-| 终局失败 | 0.78402 | 0.75333 | 0.22091 |
+The latest native user message becomes the current task. A missing task hides the final-task estimate. Vocabulary coverage and unrecognized tools can limit reliability; performance on arbitrary Chinese-only tasks has not been established.
 
-关键错误在 agentic 域 AP 仅 0.12771；coding 域虽然 AP 0.96223，但 unsafe 全为人工注入，不能作为真实工程成功证据。终局头 coding 域有效测试标签为 0；math 963 个、agentic 200 个前缀。因此在 Harness 编码任务上，两头都应视为迁移实验，终局头尤其没有工程终局验证。
+## Targets
 
-固定阈值 0.35 / 0.65 只用于功能性颜色显示；UI 用“分数 / 100”，没有宣称概率校准。可低成本替换模型后继续优化，本版不据此阻断工具。
+The documented critical-error target marks eligible safe candidates as 0. In unsafe trajectories, candidates before the annotated critical step are 0, that step is 1, and later steps are masked. A 0 does not prove the absence of minor errors. Environment, user, and system events are not action candidates.
 
-## 推理与复现
+The task-failure target is documented as reference-answer correctness for restricted arithmetic, closed-set, or exact-match answers. Missing or unverifiable answers are masked. It is not a general measure of completion for coding or open-ended engineering work.
 
-PyTorch 导出 JSON，Node 固定前向实现。12 个分散选取的留出前缀同时对齐 token、节点属性、邻接和双头输出，最大绝对差异 4.43e-7。本机 300 次端到端评分 p95 约 2.97 ms，冷加载和其他机器需另测。
+Recorded label counts:
 
-正式记录为 `models/neural/evaluation.json`、`training-log.json`、`split-ids.json`、`label-audit.json` 和 `test-predictions.jsonl`。文件在源码交付中；npm 包只包含推理权重、评估摘要与训练日志，避免携带原始轨迹证据。复现命令见 README。
+| Split / target       | Negative | Positive | Masked |
+| -------------------- | -------: | -------: | -----: |
+| Train critical error |    8,652 |      882 |  1,280 |
+| Test critical error  |    2,562 |      206 |    259 |
+| Train task failure   |    4,091 |    2,481 |  4,242 |
+| Test task failure    |      690 |      473 |  1,864 |
+
+## Archived held-out metrics
+
+| Target         |   AUROC | Average precision | Brier score |
+| -------------- | ------: | ----------------: | ----------: |
+| Critical error | 0.81795 |           0.30548 |     0.20181 |
+| Task failure   | 0.78402 |           0.75333 |     0.22091 |
+
+Critical-error average precision in the agentic domain is 0.12771. Coding critical-error AP is 0.96223, but earlier documentation states those unsafe examples were manually injected. This does not establish real-world engineering reliability. The coding domain contains **zero valid task-failure test labels**; that head is especially unsupported for engineering completion.
+
+Earlier documentation reports a maximum framework / Node output difference of 4.43e-7 across 12 selected held-out prefixes and a local 300-call p95 latency of approximately 2.97 ms. These are historical measurements; the original parity fixtures are unavailable and those measurements were not independently reproduced for 0.4.7.
+
+## Display and deployment limits
+
+The UI scales the raw critical-error output to 0–100 without a percent sign. A score of 35 or above receives an attention color; the model's stored thresholds are retained. Pink requires reported execution failure or an explicit goal-conflict rule, rather than a high model output alone. Ordinary deletion and publishing syntax receive yellow attention.
+
+English and Chinese rules recognize a small set of explicit source-preservation and read-only constraints. They are presentation evidence, independent of the neural score. They are not a general intent-alignment classifier.
+
+The plugin observes and reminds. It never blocks, cancels, approves, or bypasses execution. Green does not guarantee success, safety, or correctness. Production calibration, robust engineering validation, and broader language evaluation remain outstanding.
+
+Dataset attribution: Boxuan Zhang et al., _AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems_, [AFTraj](https://huggingface.co/datasets/ZBox008003/AFTraj).

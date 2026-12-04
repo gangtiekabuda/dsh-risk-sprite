@@ -1,119 +1,96 @@
-# 大肥鱼 · 风险精灵
+# Da Fei Yu · Risk Sprite
 
-> 任务在走，大肥鱼在看。
+**Version 0.4.7 · English open-source edition**
 
-给本机 Agent 的每一次工具调用打风险分，并在一个连续圆环上回放整段会话。大肥鱼自动跟随当前聊天，会话列表显示聊天标题或任务文本；点开调用可查看完整参数。评分在本机完成，安装包内含推理权重。
+A whale companion for DeepSeek Harness that follows your current chat, replays every retained tool call on a continuous ring, and highlights reported execution errors and possible goal conflicts. Scoring runs locally with bundled model weights.
 
-- 包名 `dsh-risk-sprite` · 当前版本 **0.4.6** · 许可证 MIT（角色素材条款见 `docs/THIRD_PARTY_ASSETS.md`）
-- 下载：[0.4.6 安装包](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.6/dsh-risk-sprite-0.4.6.tgz) · [版本说明](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/tag/v0.4.6)
-- 安装：Harness → 插件 → 添加插件 → 安装第三方插件，选择下载的 `dsh-risk-sprite-0.4.6.tgz`，完成后重启 Harness。
+[简体中文](README.zh-CN.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Model card](docs/MODEL_CARD.md)
 
-任务在走，大肥鱼在看。点开右下角的大肥鱼，沿一个连续圆环滑过这次会话的全部调用步骤。固定指针显示当前 Step 和具体动作，下方说明这一段在做什么；异常直接写清楚“做什么没成功”，点击查看具体调用。
+## Install
 
-## 用文本选择监测会话
+In Harness, open **Plugins → Add plugin → Package name or address** and enter:
 
-“监测会话”下拉框显示 Harness 的聊天标题，不再用会话 ID 当作名字。未生成标题的历史会话使用已记录的第一段任务文本；尚未调用工具的会话使用当前已记录任务。子智能体优先显示其聊天标题或“构建验证”等名称，再回退到任务文本。没有这些内容时显示“未命名会话”，同名条目增加数字区分。
-
-长标题在下拉框中保留前 38 个字符并加省略号，悬停可查看完整文本；面板的当前会话提示也显示相应标题／任务文本。Harness 修改聊天标题后会同步更新，监测和详情依旧按原生 ID 关联。标题与文本中的常见凭据值沿用参数脱敏规则。
-
-## 跟随当前聊天
-
-默认选择“跟随当前聊天”。点击 Harness 里的其他聊天或切换当前对话，大肥鱼同步切换这段聊天的圆环、风险律动、调用轨迹、任务说明和提醒。面板打开、收起、最小化或隐藏时，聊天绑定始终保持；恢复显示后直接看到当前聊天。
-
-通过 Harness 原生 `uiSession.adapter.current` 订阅当前聊天身份，不按最近活跃的 Agent 或后台调用猜测。后台其他聊天新增调用不会抢走显示。新聊天尚无工具调用时显示“等当前聊天开始调用工具”；未选择聊天时显示“请选择一段聊天”。收到当前聊天的第一条记录后自动显示。
-
-仍可用顶部“监测会话”下拉框查看历史会话或子智能体，点击“跟随当前聊天”立即恢复自动跟随。手动查看只在当前聊天停留期间有效；下次切换 Harness 聊天会恢复跟随。切换时保留当前页签，正文回到顶部，清除上一聊天展开的详情及子智能体入口，并取消尚未完成的详情请求。之前查看过的步骤位置会在切换聊天后重置到该聊天最新一步。
-
-兼容基线为 Harness `0.2.1-alpha.3`。自包含预览里的聊天按钮模拟同一当前聊天身份变化；另以实际发行客户端和受控原生通知源验证订阅及详情取消。本版尚未替用户升级正在使用的 Harness 安装。
-
-本版从用户提供的 `dsh-risk-sprite-0.2.1.tgz` 恢复源码后改造界面。保留本地 TextCNN＋关系图网络、执行前评分、双输出和历史归档；模型权重未改变，没有重新训练。
-
-大肥鱼本体采用 dsh-pet 0.4.9 **原版透明角色动画**，保留头发、眼睛、女仆裙与鲸尾细节。待机、思考、工作、告警和开心对应五个原版片段；点击大肥鱼打开风险面板。圆环使用片段内的清晰静帧，随当前步骤显示开心、难过或疑惑。
-
-## 大小与显示
-
-默认使用 104×126 的小号角色，可在面板右上角“显示设置”选择迷你、小号或标准大小。迷你为 80×97，标准为 132×160，均小于上一版默认角色。
-
-显示方式可选“显示大肥鱼”“最小化为按钮”“隐藏悬浮显示”。最小化后仅显示一个 36×36 按钮；隐藏后不显示悬浮角色、按钮或提醒气泡。可通过 Harness 侧边栏底部的“大肥鱼设置”重新打开设置并恢复显示。网页预览提供同一设置入口，窄屏时位于顶栏。
-
-大小和显示方式保存在本机浏览器；刷新后恢复。隐藏和最小化不影响调用记录、风险评分和原生轨迹标记。面板不展示模型结构、训练信息、模型版本或评分详情，只保留风险与调用内容。
-
-## 界面怎么读
-
-- **默认打开会话回放**。一个连续圆环浏览全部保留的工具调用，每个粗刻度对应一次调用。`Step` 是会话内序号；当前步骤下方的阶段摘要说明在干什么，不把“运行验证”当作验证已经通过。
-- 三个页签固定在顶部，下滑后仍可直接切换；顶部设置、最小化和关闭按钮集中排列。切换页签或会话后正文回到顶部。
-- 圆环表情和色痕跟随当前指针：绿色开心、粉红难过、黄色疑惑，未知状态为灰色。每一步保留对应的色痕，当前步骤加粗。
-- 原生 PowerShell、后台输出、依赖加载、技能、文件交付和任务进度均显示具体动作。后台输出有已记录的同会话来源时，带出原始任务动作；旧历史会在读取时补齐描述。
-- 卡片和调用轨迹直接显示已记录的命令、路径或参数，展开查看完整内容。未识别的工具也显示实际参数，不用“未记录具体操作”代替摘要。
-- 沿环拖动、触摸旋转、滚轮和方向键逐步浏览，首尾相接。环上显示当前附近最多 21 步，浏览范围覆盖所有保留记录，没有阶段分页。底部进度条快速定位；输入步骤号并回车可直接跳转，Home/End 定位首尾。查看旧步骤时新增调用保留位置，“回到最新”恢复末尾。
-- 圆环保留同心细线、刻度、多股连接线和中央原版角色。自动回放让步骤依次经过固定指针；拖动、悬停或点击“暂停旋转”可停止，断线与系统减少动画偏好也停止自动回放，手动浏览仍可用。
-- 外侧卡片显示当前调用的具体动作；异常标题先写“安装项目依赖没成功”“检查代码类型没通过”“读取 tsconfig.json 失败”等描述。有明确错误信息时给出短提示；没有细节时不猜原因。独立异常列表只含执行报错和明确规则识别的原意冲突，实际动作相同才合并。顶部异常入口定位圆环对应步骤，点卡片打开详情。
-- 子智能体只按 Harness 原生 `origin: subagent` 与 `parentSession` 关联；普通分叉会话不会冒充子智能体。异常子智能体在外圈单独展示，点击读取该子会话的详情。旧历史缺少关系信息时不猜测关联。
-- **一根柱子对应一次真实工具调用**，高度来自原模型的动作风险输出。面板可左右滑动查看当前保留的全部历史，最新在右，初次打开定位到最新。每根柱子标有 `Step` 编号，编号按会话内工具调用顺序计算；挂件仍显示最近 12 次。
-- 柱图上方显示阶段带，当前可见范围显示“这段在做什么”。报错／冲突区域有粉红底、感叹号与可点击的区间标签；调用轨迹也按连续阶段分组。
-- 可用触摸滑动、触控板、鼠标拖动或左右箭头浏览，底部显示当前 Step 范围。查看旧 Step 时，新调用不会强行拉回末尾；点击“回到最新”恢复跟随。
-- 执行中的最新普通柱子小幅起伏；返回后停住。新调用到来时柱子更新。没有调用时显示等待；断开连接时停止律动，当前分数显示 `—`，历史仍可查看。
-- 模型风险分从原始 0–1 输出换算成 **0–100 展示刻度**，不加百分号，不代表经过校准的失败概率。未知值显示 `—`，未知柱子用条纹标识。
-- 颜色与柱高分开：**粉红仅表示工具已报告执行错误、非零退出码或可能违背原意**；取消／拒绝不算执行报错。分数 35 及以上、常规删除与发布为黄色“待核对”，不会仅因达到 65 就涂红。没有这些信号且分数低于 35 为“未见异常”；未知或中断记录不会伪装成低风险。原始模型分数完全保留。
-- 粉红柱子不参与律动。最近未确认的主会话告警保留在气泡和风险律动面板里，直到点击“已留意”；这只收起提醒，不改变调用、分数、历史或任务执行。回放中的异常标记仍然保留，确认状态仅保留在本次页面运行期间。
-- 提示直接展示动作摘要和原始任务。明确的“保留源码／只查看”要求与删除 `src`、修改文件等操作冲突时，会给出“可能与原意冲突”的提示。其他情况提示对照任务检查，**没有通用的意图偏离评分或偏离百分比**。
-- 点击柱子或“看看这一步”可打开对应调用，查看工具参数、返回内容、实际错误、Agent ID、退出码和耗时。详情仍走原生鉴权接口。
-
-## Harness 轨迹标记
-
-在 Trajectory 中，为已监测且能匹配的工具记录增加风险分标记；执行错误和原意冲突显示粉红底色，单纯高分或常规删除使用黄色。
-
-兼容基线：Harness `0.2.1-alpha.3`。该版 Trajectory 没有通用的风险行扩展 slot，本插件按已核对的 `data-trajectory-row-key` 调用身份适配，不扫描命令文字猜配对，不替换原生渲染器。虚拟行出现、移除或复用时会重新对齐；调用 ID 在多个 Agent 间重名时不猜测匹配。卸载后移除标记并恢复样式。其他版本若修改该 DOM 身份契约，需更新适配器；肥鱼面板与评分不依赖此标记。
-
-## 安装
-
-桌面版：进入“插件 → 添加插件 → 安装第三方插件”，选择交付的 `dsh-risk-sprite-0.4.6.tgz`。已有旧版时按 Harness 的本地插件更新流程升级，然后完整退出并重启应用。
-
-Web 版需要 Node.js 24+：
-
-```powershell
-npx --yes @deepseek-ai/dsh@0.2.1-alpha.3 plugin --profile web add "C:\实际交付目录\dsh-risk-sprite-0.4.6.tgz"
-npx --yes @deepseek-ai/dsh@0.2.1-alpha.3 web
+```text
+https://github.com/gangtiekabuda/dsh-risk-sprite
 ```
 
-插件评分在本机执行，安装包包含推理权重，不需要 Python、显卡或额外的模型 API Key。运行 Agent 使用 Harness 已有的模型配置。
+Enable the plugin and fully restart Harness after installing or updating.
 
-## 开发与预览
+For a pinned version, download [dsh-risk-sprite-0.4.7.tgz](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.7/dsh-risk-sprite-0.4.7.tgz), then choose **Plugins → Add plugin → Install third-party plugin** and select the downloaded file. Menu wording can vary with the host language.
 
-```powershell
+The project is distributed through GitHub. It has not been published to npm, so entering only `dsh-risk-sprite` is not a supported installation route.
+
+**Compatibility baseline:** Harness `0.2.1-alpha.3`, Cordis `4.0.5-alpha.2`, Node.js 24+. Runtime use does not require Python, a GPU, or a separate model API key.
+
+## What you can do
+
+- **Follow the current chat.** Changing chats switches the ring, history, scores, and alerts. Background calls in other chats do not take over your view. An empty chat shows a waiting state.
+- **Recognize sessions.** The selector shows real chat titles, recorded task text, or subagent names. Long labels have full-text tooltips; duplicates receive numbers.
+- **Replay every retained step.** Drag, scroll, use arrow keys, enter a step number, or use the progress slider. The ring wraps from the last step to the first. Browsing earlier steps preserves your position when new calls arrive.
+- **Inspect actual operations.** Both the ring and history show recorded commands, paths, or parameters. Expand a call to load the full masked input, response, error details, exit code, and duration.
+- **Review linked subagents.** Only native `origin: subagent` / `parentSession` relationships establish a family. Forks are not treated as subagents.
+- **Choose your display.** English is the default, including in a Chinese host. Open **Display settings → Interface language** to select English or 简体中文. Language, size, and pet / minimized / hidden modes persist locally. Reopen hidden displays from the sidebar's **Da Fei Yu settings**.
+
+The three panel views are **Session replay**, **Risk rhythm**, and **All action history**. Original user text, file paths, commands, and tool responses keep their original language.
+
+## Scores and colors
+
+Scores display the unchanged model output on a 0–100 scale; they are not calibrated failure percentages.
+
+| Color  | Meaning                                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------------------------- |
+| Green  | No execution error or explicit goal conflict observed; model score below 35                                     |
+| Yellow | Elevated estimate, ordinary deletion, or repository publishing / destructive repository syntax; review the call |
+| Pink   | Reported execution error, nonzero exit, or an explicit goal conflict recognized by a bounded rule               |
+| Gray   | Prediction unavailable or execution interrupted                                                                 |
+
+A high score alone does not turn a call pink. Cancellation or denial is not an execution error. Rules recognize explicit source-preservation and read-only requests in English and Chinese; they do not measure general intent alignment.
+
+Alerts name the actual action. Short error explanations require explicit tool evidence, such as `ENOENT`, `TS2307`, or a timeout. **Seen** dismisses the reminder for the current page session; it does not change the record or execute, pause, cancel, or approve anything.
+
+The native Harness trajectory receives score badges through the verified alpha.3 `data-trajectory-row-key` contract. Ambiguous call identities are not guessed. Host changes to that DOM contract may require an adapter update; the panel itself is independent of these badges.
+
+## Build and preview
+
+The repository includes TypeScript source, original character assets, tests, build scripts, the lockfile, prebuilt runtime bundles, and the three available model files.
+
+```sh
+git clone https://github.com/gangtiekabuda/dsh-risk-sprite.git
+cd dsh-risk-sprite
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm run typecheck
-pnpm run test
-pnpm run build
+pnpm run check
 pnpm run demo:build
 pnpm run preview
 ```
 
-`demo:build` 在项目父目录生成可直接打开的 `大肥鱼-交互预览.html`。这是自包含预览，使用与插件相同的组件、风险显示规则和轨迹适配器，示例数据明确标注为演示数据；预览不会执行命令或接入真实 Agent。
+Open <http://127.0.0.1:4173>. `demo:build` also creates `../risk-sprite-preview-en.html`, a self-contained file that opens directly in a browser. It uses the same UI components and display rules as the plugin.
 
-默认演示包含 42 次主会话调用与 2 个子智能体（共 10 次子调用）：41 次未见异常、8 次待核对、3 次执行报错。主会话 Step 6 读取配置失败、Step 34 类型检查失败，构建子智能体 Step 3 构建失败。其余不会因为柱子较高而变红。可加入“依赖安装失败”“原意冲突”“高分正常调用”“执行报错”比较效果；这些不是对用户真实会话的统计。
+The preview uses simulated records and never executes its displayed commands. It includes 42 cleanup calls, two subagents, an eight-call documentation chat, and an empty new chat. Controls add errors, a source-deletion conflict, successful high-score calls, and a 3,500-step replay. The preview shell stays English; the plugin panel supports both languages.
 
-预览另提供“阅读项目文档”（初始 8 次无异常调用）与“新聊天”（初始无调用）。点击左侧聊天或页面聊天按钮，查看大肥鱼自动切换；“当前聊天新增一步”验证新聊天等待后自动出现记录，“后台清理聊天新增一步”验证其他聊天更新不会抢走当前显示。下方原有清理演示按钮仍只修改清理聊天。
+To create a local installer after building:
 
-点击“加载 3500 步演示”可以试用长会话圆环、进度条与精确跳转；点击“重置”恢复默认数据。该演示只生成预览内的记录。
+```sh
+pnpm pack --pack-destination ..
+```
 
-预览默认使用紧凑显示；点击“放大看原版角色”展开四种姿势，再点击“播放原版动作”可播放动画。该显式播放选择只影响预览展示，不更改系统动态效果偏好。
+The original Python training pipeline, raw trajectories, split IDs, label audits, and per-sample predictions are not present in this repository. This release supports rebuilding the plugin and testing its inference implementation; it does not claim to reproduce model training.
 
-本次输入只有发行 tgz；从 sourcemap 恢复了原客户端、监测、归档和推理源码，新增构建脚本与测试。原包文档中提到的完整 Python 训练脚本和旧版测试源码不在本次上传内，本版源码包没有补造这些文件。
+## Local data
 
-## 数据与能力边界
+The default journal is `<Harness profile>/risk-sprite/history-v1.jsonl`. Inputs are masked before JSON serialization, and complete operation parameters are retained. Common credential fields and credential patterns are redacted, but masking is not a guarantee that arbitrary sensitive text will be detected.
 
-模型源自原包 AFTraj 单次训练，未做概率校准。它的输出不是操作安全性、意图一致性或任务成功的证明；绿色也不保证成功。模型技术信息保留在开发文档，面板不展示。详见 [模型说明](docs/MODEL_CARD.md)。
+Brief polling snapshots omit full inputs and outputs while retaining readable bilingual summaries and up to 240 characters of operation preview. Expanded details use the authenticated local endpoint. Responses and error sections are limited to 32,000 characters. The journal is append-only and unlimited by default.
 
-参数和结果保存在当前 Harness profile 的 `risk-sprite/history-v1.jsonl`。0.4.4 起，操作参数在工具执行前完整保存，常见凭据字段继续遮蔽；先脱敏再序列化，保持 JSON 可解析。返回内容等仍有 32,000 字符展示上限。列表携带最多 240 字符的操作预览，展开再加载完整详情。旧记录在恢复时补齐摘要，但历史上已经丢失或截断的内容不能恢复。默认历史不限条数，归档规模限制与分页能力沿用 0.2.1。
+Archives created by older versions may already contain truncated or missing data. New summaries can be derived from what remains; previously discarded content cannot be recovered. No historical data is rewritten by this release.
 
-## 形象参考与署名
+Advanced configuration supports `maxSessions`, `maxRecords` (both default to `0`, meaning unlimited), `staleAfterMs` (default `30000`), and `historyPath`. See [the server entry](src/index.ts).
 
-角色使用 `dsh-pet` 0.4.9 的五段原版 VP9-alpha 透明 WebM 视频，以 Canvas 显示原始帧，仅裁去透明留白，保持原始比例。圆环另嵌入三张从原版视频提取的静帧。角色素材已嵌入客户端和自包含预览，可离线显示；断线、页面隐藏或减少动画偏好会暂停视频播放。
+## Model and attribution
 
-- `dsh-pet` / PC2005-cloud：<https://github.com/PC2005-cloud/dsh-pet>
-- `dsh-whale-widget` / MeteorNOX：<https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget>
+The bundled AFTraj TextCNN + relational graph model is experimental and uncalibrated. A green step does not establish safety or successful task completion. See [the model card](docs/MODEL_CARD.md) for archived evaluation results and deployment limits. Version 0.4.7 changes presentation and explicit English intent rules; it does not retrain or replace model weights.
 
-  0.3.0 的挂件结构参考了 `dsh-whale-widget`；0.3.1 的角色画面直接来自 `dsh-pet`。原始素材文件、SHA-256 和上游许可原文见 [素材来源说明](docs/THIRD_PARTY_ASSETS.md)。
+Plugin code is licensed under **MIT**. Bundled character videos and extracted PNG poses have separate upstream terms: **noncommercial use and attribution for public derivatives**. The MIT grant does not cover those assets. See [LICENSE](LICENSE) and [asset provenance](docs/THIRD_PARTY_ASSETS.md).
 
-插件代码沿用 MIT；上游原版视频不属于 MIT 授权，素材禁止商用，公开二创须署名。本版保留原作者署名与素材条款。AFTraj 数据署名：Boxuan Zhang 等，_AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems_，<https://huggingface.co/datasets/ZBox008003/AFTraj>，原始数据不打入安装包。
+- Character: [PC2005-cloud / dsh-pet](https://github.com/PC2005-cloud/dsh-pet), version 0.4.9.
+- Earlier widget layout reference: [MeteorNOX / DeepSeek-Balance-Whale-Widget](https://github.com/MeteorNOX/DeepSeek-Balance-Whale-Widget).
+- Dataset attribution: Boxuan Zhang et al., _AgentForesight: Online Auditing for Early Failure Prediction in Multi-Agent Systems_, [AFTraj](https://huggingface.co/datasets/ZBox008003/AFTraj). Raw dataset records are not bundled.

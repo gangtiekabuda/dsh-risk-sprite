@@ -1,7 +1,7 @@
 {
   "name": "dsh-risk-sprite",
-  "version": "0.4.6",
-  "description": "大肥鱼 · 风险精灵：为本机 Agent 的工具调用打风险分，自动跟随当前聊天，并按聊天标题或任务文本选择监测会话；本地推理，安装包内含权重。",
+  "version": "0.4.7",
+  "description": "Da Fei Yu: local agent risk monitoring with a continuous call replay, automatic chat following, and English / Chinese interfaces.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -24,9 +24,14 @@
     "models/neural/training-log.json",
     "cordis.patch.yml",
     "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
     "LICENSE",
     "docs/MODEL_CARD.md",
     "docs/ACCEPTANCE.md",
+    "docs/ACCEPTANCE.zh-CN.md",
+    "docs/browser-0.4.7.json",
     "docs/CHANGES-0.3.0.md",
     "docs/CHANGES-0.3.1.md",
     "docs/CHANGES-0.3.2.md",
@@ -38,6 +43,7 @@
     "docs/CHANGES-0.4.4.md",
     "docs/CHANGES-0.4.5.md",
     "docs/CHANGES-0.4.6.md",
+    "docs/CHANGES-0.4.7.md",
     "docs/THIRD_PARTY_ASSETS.md"
   ],
   "dsh": {
@@ -81,13 +87,13 @@
     "react-dom": "18.3.1",
     "typescript": "^5.9.0"
   },
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node scripts/test.mjs",
-    "check": "node scripts/check.mjs",
-    "preview": "node scripts/preview-server.mjs",
-    "demo:build": "node scripts/build.mjs --demo"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gangtiekabuda/dsh-risk-sprite.git"
+  },
+  "homepage": "https://github.com/gangtiekabuda/dsh-risk-sprite#readme",
+  "bugs": {
+    "url": "https://github.com/gangtiekabuda/dsh-risk-sprite/issues"
   },
   "keywords": [
     "dsh",
@@ -105,5 +111,13 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "check": "node scripts/check.mjs",
+    "preview": "node scripts/preview-server.mjs",
+    "demo:build": "node scripts/build.mjs --demo"
   }
 }

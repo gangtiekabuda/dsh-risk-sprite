@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-04T08:28:49.976Z",
+  "passed": 14,
+  "checks": [
+    "English is default; ring, anomaly cards, subagents and session labels are fully translated",
+    "Happy, sad and puzzled ring expressions still follow observed step colors",
+    "All three tabs, full recorded operations, error explanations and native badges are English",
+    "Current chat follows immediately and background updates keep the selected view",
+    "Manual history expires on chat switches; an empty chat waits and accepts its first call",
+    "English / Chinese switch translates generated actions and persists across reloads",
+    "Size, minimized mode, hidden display and sidebar restoration persist and remain usable",
+    "English source-preservation request yields an English conflict with the actual deletion target",
+    "3500-step navigation, historical-position preservation and ring wrapping pass",
+    "360x780 layout fits the screen; all tabs, sticky controls and English labels remain usable",
+    "Production bundle defaults to English in a Chinese host while preserving Chinese user content",
+    "Native title rename updates correctly; chat switch clears and aborts pending child details",
+    "Native empty/no-chat states and masked full details retain original tool responses",
+    "No browser script errors in English preview, narrow screen or native-bundle fixture"
+  ],
+  "errors": [],
+  "abortedDetails": 1,
+  "mode": "Synthetic preview and controlled native-adapter fixture; no live Harness installation"
+}
