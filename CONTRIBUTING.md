@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping improve Da Fei Yu. Open an issue or pull request at <https://github.com/gangtiekabuda/dsh-risk-sprite>.
+Thank you for helping improve Blue Whale. Open an issue or pull request at <https://github.com/gangtiekabuda/dsh-risk-sprite>.
 
 ## Development
 

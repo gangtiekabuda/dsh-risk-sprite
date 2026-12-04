@@ -449,10 +449,10 @@ function Demo() {
             <span className="demo-label">Interactive preview · Demo data</span>
           </div>
           <div className="demo-body">
-            <span className="demo-eyebrow">OPEN SOURCE / 0.4.7</span>
+            <span className="demo-eyebrow">BLUE WHALE / 0.4.8</span>
             <h1>Your agent works. The whale watches.</h1>
             <p className="demo-intro">
-              Switch chats and Da Fei Yu follows. Browse every tool call,
+              Switch chats and Blue Whale follows. Browse every tool call,
               inspect actual commands, and review reported errors or goal
               conflicts.
             </p>

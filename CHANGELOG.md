@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.8 — Blue Whale
+
+- Rename the product to **Blue Whale** in English and **蓝鲸鱼** in Chinese.
+- Update panel titles, launchers, display settings, accessibility labels, preview, and current documentation.
+- Remove the Model and attribution section from the English README.
+- Keep the package identifier and GitHub installation address as `dsh-risk-sprite`.
+
 ## 0.4.7 — English open-source edition
 
 - English is the default plugin language, independent of the Harness host language.

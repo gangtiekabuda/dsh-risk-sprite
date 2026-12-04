@@ -1,11 +1,11 @@
-# 0.4.7 acceptance results
+# 0.4.8 acceptance results
 
 Verified on December 4, 2026 with local Chrome, synthetic preview records, and a controlled native Harness adapter fixture.
 
 - Strict TypeScript checking passed.
 - All **30 Node tests** passed, including English generated copy, English intent constraints, masked full / brief records, legacy recovery without rewriting history, unavailable historical arguments, original user text, and background-job origin summaries.
 - Production server / client bundles and the self-contained English preview built successfully.
-- All **14 browser checks** passed; no page script errors were observed. See [the browser result file](browser-0.4.7.json).
+- All **14 browser checks** passed with the Blue Whale / 蓝鲸鱼 names; no page script errors were observed. See [the browser result file](browser-0.4.8.json).
 
 ## Browser behavior
 

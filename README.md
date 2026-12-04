@@ -1,6 +1,6 @@
-# Da Fei Yu · Risk Sprite
+# Blue Whale
 
-**Version 0.4.7 · English open-source edition**
+**Version 0.4.8 · English open-source edition**
 
 A whale companion for DeepSeek Harness that follows your current chat, replays every retained tool call on a continuous ring, and highlights reported execution errors and possible goal conflicts. Scoring runs locally with bundled model weights.
 
@@ -16,7 +16,7 @@ https://github.com/gangtiekabuda/dsh-risk-sprite
 
 Enable the plugin and fully restart Harness after installing or updating.
 
-For a pinned version, download [dsh-risk-sprite-0.4.7.tgz](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.7/dsh-risk-sprite-0.4.7.tgz), then choose **Plugins → Add plugin → Install third-party plugin** and select the downloaded file. Menu wording can vary with the host language.
+For a pinned version, download [dsh-risk-sprite-0.4.8.tgz](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.8/dsh-risk-sprite-0.4.8.tgz), then choose **Plugins → Add plugin → Install third-party plugin** and select the downloaded file. Menu wording can vary with the host language.
 
 The project is distributed through GitHub. It has not been published to npm, so entering only `dsh-risk-sprite` is not a supported installation route.
 
@@ -29,7 +29,7 @@ The project is distributed through GitHub. It has not been published to npm, so 
 - **Replay every retained step.** Drag, scroll, use arrow keys, enter a step number, or use the progress slider. The ring wraps from the last step to the first. Browsing earlier steps preserves your position when new calls arrive.
 - **Inspect actual operations.** Both the ring and history show recorded commands, paths, or parameters. Expand a call to load the full masked input, response, error details, exit code, and duration.
 - **Review linked subagents.** Only native `origin: subagent` / `parentSession` relationships establish a family. Forks are not treated as subagents.
-- **Choose your display.** English is the default, including in a Chinese host. Open **Display settings → Interface language** to select English or 简体中文. Language, size, and pet / minimized / hidden modes persist locally. Reopen hidden displays from the sidebar's **Da Fei Yu settings**.
+- **Choose your display.** English is the default, including in a Chinese host. Open **Display settings → Interface language** to select English or 简体中文. Language, size, and pet / minimized / hidden modes persist locally. Reopen hidden displays from the sidebar's **Blue Whale settings**.
 
 The three panel views are **Session replay**, **Risk rhythm**, and **All action history**. Original user text, file paths, commands, and tool responses keep their original language.
 

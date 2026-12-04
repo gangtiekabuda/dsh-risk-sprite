@@ -1,7 +1,7 @@
 {
   "name": "dsh-risk-sprite",
-  "version": "0.4.7",
-  "description": "Da Fei Yu: local agent risk monitoring with a continuous call replay, automatic chat following, and English / Chinese interfaces.",
+  "version": "0.4.8",
+  "description": "Blue Whale: local agent risk monitoring with a continuous call replay, automatic chat following, and English / Chinese interfaces.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
@@ -32,6 +32,7 @@
     "docs/ACCEPTANCE.md",
     "docs/ACCEPTANCE.zh-CN.md",
     "docs/browser-0.4.7.json",
+    "docs/browser-0.4.8.json",
     "docs/CHANGES-0.3.0.md",
     "docs/CHANGES-0.3.1.md",
     "docs/CHANGES-0.3.2.md",
@@ -44,6 +45,7 @@
     "docs/CHANGES-0.4.5.md",
     "docs/CHANGES-0.4.6.md",
     "docs/CHANGES-0.4.7.md",
+    "docs/CHANGES-0.4.8.md",
     "docs/THIRD_PARTY_ASSETS.md"
   ],
   "dsh": {

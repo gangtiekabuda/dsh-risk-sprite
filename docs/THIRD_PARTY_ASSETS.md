@@ -1,6 +1,6 @@
 # Third-party character assets
 
-Da Fei Yu uses five original transparent VP9-alpha WebM clips from **PC2005-cloud / dsh-pet 0.4.9**. The videos are unchanged. Display crops transparent outer margins and preserves the original proportions.
+Blue Whale uses five original transparent VP9-alpha WebM clips from **PC2005-cloud / dsh-pet 0.4.9**. The videos are unchanged. Display crops transparent outer margins and preserves the original proportions.
 
 - Upstream repository: <https://github.com/PC2005-cloud/dsh-pet>
 - Upstream package: <https://registry.npmjs.org/dsh-pet/-/dsh-pet-0.4.9.tgz>

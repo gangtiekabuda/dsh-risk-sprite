@@ -41,7 +41,7 @@ if (process.argv.includes("--demo")) {
     loader: { ".css": "text", ".webm": "dataurl", ".png": "dataurl" },
     sourcemap: false,
   });
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Da Fei Yu · Open-source English preview</title></head><body><div id="app"></div><script>${demo.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Blue Whale · Open-source English preview</title></head><body><div id="app"></div><script>${demo.outputFiles[0].text.replaceAll("</script", "<\\/script")}</script></body></html>`;
   const target = path.join(root, "..", "risk-sprite-preview-en.html");
   fs.writeFileSync(target, html);
   console.log(`Preview: ${target}`);
