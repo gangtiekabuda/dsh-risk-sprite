@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-16T14:33:43.436Z",
+  "host": "0.3.0-rc.3",
+  "cordis": "4.2.1",
+  "passed": 8,
+  "checks": [
+    "Official Harness package resolver selects the optional native protocol peer from the installed SDK",
+    "Production plugin registers its Remote service with packaged Cordis 4.2.1 and Typert",
+    "Owner reads an empty snapshot through the actual native Gateway without a WebServer",
+    "New SDK tool events record a completed call and preserve the approval continuation",
+    "Native details retain masked commands and reject record identities from another chat",
+    "Actual Gateway rejects an already cancelled call",
+    "Gateway policy and the snapshot method both refuse non-owner access",
+    "Plugin unload removes the native endpoint and its service"
+  ],
+  "errors": [],
+  "mode": "Actual packaged SDK and production plugin in an isolated context; live profile unchanged"
+}

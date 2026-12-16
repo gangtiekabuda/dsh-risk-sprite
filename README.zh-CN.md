@@ -1,6 +1,8 @@
-# 蓝鲸鱼 · 0.4.8
+# 蓝鲸鱼 · 0.4.9
 
 [English](README.md) · [更新记录](CHANGELOG.md)
+
+0.4.9 修复 Harness 更新后的通信兼容问题：新版桌面端通过 Harness 原生认证 RPC 获取状态和完整详情，旧版保留 HTTP 查询。已使用 Harness `0.3.0-rc.3` / Cordis `4.2.1` 的实际 SDK 验证；安装新版插件后请完整退出并重启 Harness。
 
 0.4.7 为英文开源版，默认使用英文，可在“显示设置 → Interface language”中切换“简体中文”，语言选择在本机保存。聊天标题、任务文本和实际命令保留原文。完整可用源码、构建脚本与测试均在仓库内；模型和角色素材未替换。
 
@@ -20,7 +22,7 @@
 
 仍可用顶部“监测会话”下拉框查看历史会话或子智能体，点击“跟随当前聊天”立即恢复自动跟随。手动查看只在当前聊天停留期间有效；下次切换 Harness 聊天会恢复跟随。切换时保留当前页签，正文回到顶部，清除上一聊天展开的详情及子智能体入口，并取消尚未完成的详情请求。之前查看过的步骤位置会在切换聊天后重置到该聊天最新一步。
 
-兼容基线为 Harness `0.2.1-alpha.3`。自包含预览里的聊天按钮模拟同一当前聊天身份变化；另以实际发行客户端和受控原生通知源验证订阅及详情取消。本版尚未替用户升级正在使用的 Harness 安装。
+兼容 Harness `0.3.0-rc.3`，保留 `0.2.1-alpha.3` 的旧版查询方式。自包含预览里的聊天按钮模拟同一当前聊天身份变化；另以实际发行客户端和受控原生通知源验证订阅及详情取消。验收使用隔离的 SDK 环境，不改写真实历史记录。
 
 本版从用户提供的 `dsh-risk-sprite-0.2.1.tgz` 恢复源码后改造界面。保留本地 TextCNN＋关系图网络、执行前评分、双输出和历史归档；模型权重未改变，没有重新训练。
 
@@ -65,12 +67,12 @@
 
 推荐在“插件 → 添加插件 → 包名或地址”输入 `https://github.com/gangtiekabuda/dsh-risk-sprite`，启用后完整退出并重启 Harness。
 
-也可从 [GitHub Release](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/tag/v0.4.8) 下载 `dsh-risk-sprite-0.4.8.tgz`，在“安装第三方插件”中选择本地文件。该插件未发布到 npm，请使用仓库地址或安装包。
+也可从 [GitHub Release](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/tag/v0.4.9) 下载 `dsh-risk-sprite-0.4.9.tgz`，在“安装第三方插件”中选择本地文件。该插件未发布到 npm，请使用仓库地址或安装包。
 
 Web 版需要 Node.js 24+：
 
 ```powershell
-npx --yes @deepseek-ai/dsh@0.2.1-alpha.3 plugin --profile web add "C:\实际交付目录\dsh-risk-sprite-0.4.8.tgz"
+npx --yes @deepseek-ai/dsh@0.2.1-alpha.3 plugin --profile web add "C:\实际交付目录\dsh-risk-sprite-0.4.9.tgz"
 npx --yes @deepseek-ai/dsh@0.2.1-alpha.3 web
 ```
 

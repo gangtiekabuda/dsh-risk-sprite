@@ -38,6 +38,129 @@ import {
 } from "../src/session-label.js";
 import type { SessionView } from "../src/work-phases.js";
 import { en, zh, languageOf, translator } from "../src/locales.js";
+import { createStateReader } from "../src/state-transport.js";
+import { stateFor } from "../src/native-api.js";
+test("native state and expanded details use authenticated RPC with cancellation", async () => {
+  const calls: unknown[][] = [];
+  const reader = createStateReader(
+    {
+      rpc: {
+        async call(...args) {
+          calls.push(args);
+          return { ok: true, value: { native: true } };
+        },
+      },
+    },
+    () => {
+      throw new Error("HTTP must not run");
+    },
+  );
+  const abort = new AbortController();
+  await reader.snapshot(abort.signal);
+  await reader.detail("chat / 中文", "call#1", abort.signal);
+  assert.deepEqual(
+    calls.map((args) => args.slice(0, 3)),
+    [
+      ["/api", "risk-sprite/state", { args: { query: {} } }],
+      [
+        "/api",
+        "risk-sprite/state",
+        { args: { query: { session: "chat / 中文", record: "call#1" } } },
+      ],
+    ],
+  );
+  const forwarded = calls[1][3] as AbortSignal;
+  abort.abort();
+  assert(forwarded.aborted);
+});
+test("legacy HTTP preserves authenticated query encoding and refuses non-success responses", async () => {
+  const requests: Array<[unknown, RequestInit | undefined]> = [];
+  const reader = createStateReader(undefined, async (url, options) => {
+    requests.push([url, options]);
+    return new Response('{"legacy":true}', {
+      status: requests.length === 1 ? 200 : 403,
+    });
+  });
+  const signal = new AbortController().signal;
+  await reader.detail("chat / 中文", "call#1", signal);
+  const url = new URL(String(requests[0][0]), "http://localhost");
+  assert.equal(url.searchParams.get("session"), "chat / 中文");
+  assert.equal(url.searchParams.get("record"), "call#1");
+  assert.equal(requests[0][1]?.credentials, "same-origin");
+  assert.equal(requests[0][1]?.cache, "no-store");
+  await assert.rejects(reader.snapshot(signal), /unavailable/);
+});
+test("a refused native call never falls back to another transport", async () => {
+  let http = 0;
+  const reader = createStateReader(
+    {
+      rpc: {
+        async call() {
+          return { ok: false, error: { message: "owner access required" } };
+        },
+      },
+    },
+    async () => {
+      http++;
+      return new Response("{}");
+    },
+  );
+  await assert.rejects(
+    reader.snapshot(new AbortController().signal),
+    /owner access required/,
+  );
+  assert.equal(http, 0);
+});
+test("cancelled native reads reject late responses and do not start pre-aborted calls", async () => {
+  let calls = 0;
+  const abort = new AbortController();
+  const reader = createStateReader({
+    rpc: {
+      async call() {
+        calls++;
+        abort.abort();
+        return { ok: true, value: {} };
+      },
+    },
+  });
+  await assert.rejects(reader.snapshot(abort.signal), { name: "AbortError" });
+  await assert.rejects(reader.snapshot(abort.signal), { name: "AbortError" });
+  assert.equal(calls, 1);
+});
+test("shared state queries keep full masked details scoped to their own chat", () => {
+  const monitor = new Monitor(model);
+  monitor.before({
+    callId: "native-detail",
+    name: "bash",
+    arguments: {
+      command: "cat src/中文.ts",
+      api_key: "never-save-secret",
+    },
+    agent: { id: "native-chat" },
+  });
+  const snapshot = stateFor(monitor, {}) as ReturnType<Monitor["snapshot"]>;
+  const brief = snapshot.sessions[0].records[0];
+  assert.equal(brief.operation, "");
+  assert.match(brief.operationPreview!, /cat src\/中文.ts/);
+  const detail = stateFor(monitor, {
+    session: "native-chat",
+    record: brief.recordId,
+  });
+  assert(!JSON.stringify(detail).includes("never-save-secret"));
+  assert.match(JSON.stringify(detail), /\[REDACTED\]/);
+  assert.throws(
+    () => stateFor(monitor, { session: "other", record: brief.recordId }),
+    /unavailable/,
+  );
+  for (const query of [
+    null,
+    [],
+    { record: brief.recordId },
+    { session: "native-chat" },
+    { unknown: true },
+  ])
+    assert.throws(() => stateFor(monitor, query), /invalid/);
+});
 const model = validateModel(
   JSON.parse(readFileSync(process.env.DSH_MODEL!, "utf8")),
 );

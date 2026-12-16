@@ -1,6 +1,6 @@
 # Blue Whale
 
-**Version 0.4.8 · English open-source edition**
+**Version 0.4.9 · Harness update compatibility**
 
 A whale companion for DeepSeek Harness that follows your current chat, replays every retained tool call on a continuous ring, and highlights reported execution errors and possible goal conflicts. Scoring runs locally with bundled model weights.
 
@@ -16,11 +16,13 @@ https://github.com/gangtiekabuda/dsh-risk-sprite
 
 Enable the plugin and fully restart Harness after installing or updating.
 
-For a pinned version, download [dsh-risk-sprite-0.4.8.tgz](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.8/dsh-risk-sprite-0.4.8.tgz), then choose **Plugins → Add plugin → Install third-party plugin** and select the downloaded file. Menu wording can vary with the host language.
+For a pinned version, download [dsh-risk-sprite-0.4.9.tgz](https://github.com/gangtiekabuda/dsh-risk-sprite/releases/download/v0.4.9/dsh-risk-sprite-0.4.9.tgz), then choose **Plugins → Add plugin → Install third-party plugin** and select the downloaded file. Menu wording can vary with the host language.
 
 The project is distributed through GitHub. It has not been published to npm, so entering only `dsh-risk-sprite` is not a supported installation route.
 
-**Compatibility baseline:** Harness `0.2.1-alpha.3`, Cordis `4.0.5-alpha.2`, Node.js 24+. Runtime use does not require Python, a GPU, or a separate model API key.
+**Compatibility:** Harness `0.3.0-rc.3` / Cordis `4.2.1`, with the legacy Harness `0.2.1-alpha.3` HTTP adapter retained. Node.js 24+ is required. Runtime use does not require Python, a GPU, or a separate model API key.
+
+If the monitor stopped receiving data after a Harness update, install this version and fully restart Harness. New desktop hosts use the authenticated Connection / Typert RPC carrier for snapshots and expanded details. Legacy hosts keep the original HTTP route. A denied native request does not fall back to another transport.
 
 ## What you can do
 
@@ -79,7 +81,7 @@ The original Python training pipeline, raw trajectories, split IDs, label audits
 
 The default journal is `<Harness profile>/risk-sprite/history-v1.jsonl`. Inputs are masked before JSON serialization, and complete operation parameters are retained. Common credential fields and credential patterns are redacted, but masking is not a guarantee that arbitrary sensitive text will be detected.
 
-Brief polling snapshots omit full inputs and outputs while retaining readable bilingual summaries and up to 240 characters of operation preview. Expanded details use the authenticated local endpoint. Responses and error sections are limited to 32,000 characters. The journal is append-only and unlimited by default.
+Brief polling snapshots omit full inputs and outputs while retaining readable bilingual summaries and up to 240 characters of operation preview. Expanded details use the host's authenticated local transport. Native snapshots require the owner identity because they include multiple chats. Responses and error sections are limited to 32,000 characters. The journal is append-only and unlimited by default.
 
 Archives created by older versions may already contain truncated or missing data. New summaries can be derived from what remains; previously discarded content cannot be recovered. No historical data is rewritten by this release.
 

@@ -1,11 +1,18 @@
-# 0.4.8 acceptance results
+# 0.4.9 acceptance results
 
-Verified on December 4, 2026 with local Chrome, synthetic preview records, and a controlled native Harness adapter fixture.
+Verified on December 16, 2026 with local Chrome, synthetic preview records, and the SDK packaged with the installed Harness `0.3.0-rc.3`.
 
 - Strict TypeScript checking passed.
-- All **30 Node tests** passed, including English generated copy, English intent constraints, masked full / brief records, legacy recovery without rewriting history, unavailable historical arguments, original user text, and background-job origin summaries.
+- All **35 Node tests** passed, including native RPC and legacy HTTP reads, cancellation, no fallback after denied RPC, masked details scoped to their own chat, and the existing language, history, risk, and replay regressions.
 - Production server / client bundles and the self-contained English preview built successfully.
-- All **14 browser checks** passed with the Blue Whale / 蓝鲸鱼 names; no page script errors were observed. See [the browser result file](browser-0.4.8.json).
+- All **17 browser checks** passed; no page script errors were observed. See [the browser result file](browser-0.4.9.json).
+- All **8 actual SDK checks** passed with Cordis `4.2.1`, the official Harness package resolver, the production plugin, and the native Typert Gateway. See [the compatibility result file](compatibility-0.4.9.json).
+
+## Native compatibility
+
+The official resolver selects the optional native protocol peer from the packaged SDK. The production plugin registers its Remote service in an isolated context without a WebServer. Owner reads, completed tool observations, the unchanged approval continuation, masked details, cross-chat rejection, cancellation, non-owner rejection, and endpoint removal on unload all passed.
+
+The production browser bundle also passes with legacy HTTP explicitly unavailable: snapshots and expanded details use RPC, switching chats clears old details, and a refused RPC marks the monitor disconnected without fallback. Later successful RPC reads restore the connection.
 
 ## Browser behavior
 

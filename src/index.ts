@@ -12,6 +12,7 @@ import {
 import { HistoryJournal } from "./history.js";
 import { join } from "node:path";
 import { validateModel, canonical } from "./neural.js";
+import { registerNativeApi } from "./native-api.js";
 export const name = "risk-sprite";
 export const inject = ["tools", "profileContext"];
 export interface Config extends Partial<Options> {
@@ -94,6 +95,9 @@ export function apply(ctx: Context, config: Config = {}): void {
       ctx.logger.warn("risk-sprite: result unavailable", error);
     }
   });
+  // Gateway discovery and authentication are owned by Harness. Do not replace
+  // its shared /api interceptor or create an unauthenticated IPC channel.
+  ctx.inject(["typertGateway"], (scope) => registerNativeApi(scope, monitor));
   ctx.inject(["webServer", "connection"], (scope) => {
     scope.effect(
       () =>
@@ -101,7 +105,24 @@ export function apply(ctx: Context, config: Config = {}): void {
           kind: "exact",
           path: "/risk-sprite/state",
           handler: (req, res) => {
-            const rejected = scope.connection.requestRejection(req);
+            const connection = scope.connection as unknown as {
+              requestRejection?: (request: typeof req) => number | undefined;
+              admit?: (
+                request: typeof req,
+              ) =>
+                | { rejection: number }
+                | { peer: { principal: { kind: string } } };
+            };
+            const admission = connection.admit?.(req);
+            const rejected = admission
+              ? "rejection" in admission
+                ? admission.rejection
+                : admission.peer.principal.kind === "owner"
+                  ? undefined
+                  : 403
+              : connection.requestRejection
+                ? connection.requestRejection(req)
+                : 403;
             if (rejected !== undefined) {
               res.writeHead(rejected).end();
               return;

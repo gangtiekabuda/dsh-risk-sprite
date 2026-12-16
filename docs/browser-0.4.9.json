@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-16T14:37:30.156Z",
+  "passed": 17,
+  "checks": [
+    "English is default; ring, anomaly cards, subagents and session labels are fully translated",
+    "Happy, sad and puzzled ring expressions still follow observed step colors",
+    "All three tabs, full recorded operations, error explanations and native badges are English",
+    "Current chat follows immediately and background updates keep the selected view",
+    "Manual history expires on chat switches; an empty chat waits and accepts its first call",
+    "English / Chinese switch translates generated actions and persists across reloads",
+    "Size, minimized mode, hidden display and sidebar restoration persist and remain usable",
+    "English source-preservation request yields an English conflict with the actual deletion target",
+    "3500-step navigation, historical-position preservation and ring wrapping pass",
+    "360x780 layout fits the screen; all tabs, sticky controls and English labels remain usable",
+    "Production bundle defaults to English in a Chinese host while preserving Chinese user content",
+    "Native title rename updates correctly; chat switch clears and aborts pending child details",
+    "Native empty/no-chat states and masked full details retain original tool responses",
+    "Production native client receives snapshots through RPC with legacy HTTP unavailable",
+    "Expanded native details use the injected RPC loader and reset on a chat switch",
+    "Refused RPC marks the monitor disconnected without HTTP fallback and recovers later",
+    "No browser script errors in English preview, narrow screen or native-bundle fixture"
+  ],
+  "errors": [],
+  "abortedDetails": 0,
+  "mode": "Completed preview / legacy-adapter checks plus resumed native RPC fixture; live Harness unchanged",
+  "legacyAbortedDetails": 1,
+  "resumedRpcChecks": 3
+}

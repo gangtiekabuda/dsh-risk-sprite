@@ -449,7 +449,7 @@ function Demo() {
             <span className="demo-label">Interactive preview · Demo data</span>
           </div>
           <div className="demo-body">
-            <span className="demo-eyebrow">BLUE WHALE / 0.4.8</span>
+            <span className="demo-eyebrow">BLUE WHALE / 0.4.9</span>
             <h1>Your agent works. The whale watches.</h1>
             <p className="demo-intro">
               Switch chats and Blue Whale follows. Browse every tool call,

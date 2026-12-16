@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.9 — Harness update compatibility
+
+- Read snapshots and expanded details through the new desktop's authenticated Connection / Typert RPC carrier.
+- Retain the legacy HTTP adapter and support the new HTTP admission API where available.
+- Require owner access for native snapshots, keep cancellations, and never retry a refused RPC through HTTP.
+- Declare the native protocol as an optional host peer and allow compatible Cordis 4 versions.
+- Preserve current-chat following, readable session names, bilingual masked operation details, and display preferences.
+- Verify the production plugin against the installed Harness `0.3.0-rc.3` SDK in an isolated context.
+
 ## 0.4.8 — Blue Whale
 
 - Rename the product to **Blue Whale** in English and **蓝鲸鱼** in Chinese.

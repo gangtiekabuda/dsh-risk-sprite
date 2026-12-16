@@ -41,6 +41,7 @@ import {
 } from "./display-preferences.js";
 import { DisplaySettings, SidebarDisplayAction } from "./display-settings.js";
 import css from "./sprite.css";
+import { createStateReader, type RpcConnection } from "./state-transport.js";
 
 export interface State {
   connected: boolean;
@@ -48,6 +49,7 @@ export interface State {
   receivedAt: number;
 }
 interface Face {
+  detailLoader: DetailLoader;
   hooks: {
     risk: HostObservable<State>;
     currentChat: HostObservable<string | null>;
@@ -63,7 +65,7 @@ export type DetailLoader = (
   signal: AbortSignal,
 ) => Promise<RecordView>;
 export const name = "risk-sprite";
-export const inject = ["slots", "locale", "uiSession"];
+export const inject = ["slots", "locale", "uiSession", "connection"];
 export function formatProbability(value: number | null | undefined): string {
   if (value == null || !Number.isFinite(value)) return "—";
   if (value > 0 && value < 0.0001) return "<0.0001";
@@ -873,7 +875,12 @@ export function RiskView({
     </div>
   );
 }
-export function Sprite({ useRisk, useCurrentChat, useSessions }: Props) {
+export function Sprite({
+  useRisk,
+  useCurrentChat,
+  useSessions,
+  detailLoader,
+}: Props) {
   const display = useDisplayPreferences();
   const state = useRisk((snapshot) => snapshot);
   const currentChatId = useCurrentChat((id) => id);
@@ -884,6 +891,7 @@ export function Sprite({ useRisk, useCurrentChat, useSessions }: Props) {
       t={translator(display.language)}
       currentChatId={currentChatId}
       chatTitles={chatTitles}
+      loader={detailLoader}
     />
   );
 }
@@ -905,21 +913,17 @@ export function apply(ctx: Context): void {
     },
   };
   const chatStore = currentChatSource(ctx.uiSession.adapter.current);
+  const reader = createStateReader(ctx.connection as unknown as RpcConnection);
   ctx.effect(() => {
     const abort = new AbortController();
     let timer: ReturnType<typeof setTimeout> | undefined;
     const poll = async () => {
       try {
-        const response = await fetch("/risk-sprite/state", {
-          credentials: "same-origin",
-          cache: "no-store",
-          signal: AbortSignal.any([abort.signal, AbortSignal.timeout(5000)]),
-        });
-        if (!response.ok) throw new Error("state unavailable");
-        const data: Snapshot = await response.json();
+        const data = await reader.snapshot(abort.signal);
+        if (abort.signal.aborted) return;
         state = { connected: true, data, receivedAt: Date.now() };
       } catch {
-        state = { ...state, connected: false };
+        if (!abort.signal.aborted) state = { ...state, connected: false };
       } finally {
         if (!abort.signal.aborted) {
           for (const listener of listeners) listener();
@@ -941,7 +945,10 @@ export function apply(ctx: Context): void {
         name: "shell.overlay",
         id: "risk-sprite",
         locale: "risk-sprite",
-        inject: () => ({ hooks: { risk: store, currentChat: chatStore } }),
+        inject: () => ({
+          detailLoader: reader.detail,
+          hooks: { risk: store, currentChat: chatStore },
+        }),
       },
       Sprite,
     ),

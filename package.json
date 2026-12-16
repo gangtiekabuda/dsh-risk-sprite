@@ -1,6 +1,6 @@
 {
   "name": "dsh-risk-sprite",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "description": "Blue Whale: local agent risk monitoring with a continuous call replay, automatic chat following, and English / Chinese interfaces.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
@@ -46,6 +46,9 @@
     "docs/CHANGES-0.4.6.md",
     "docs/CHANGES-0.4.7.md",
     "docs/CHANGES-0.4.8.md",
+    "docs/CHANGES-0.4.9.md",
+    "docs/browser-0.4.9.json",
+    "docs/compatibility-0.4.9.json",
     "docs/THIRD_PARTY_ASSETS.md"
   ],
   "dsh": {
@@ -56,13 +59,20 @@
       "platform": "web",
       "inject": [
         "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-session"
       ]
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.0.5-alpha.2"
+    "@deepseek-ai/cordis": ">=4.0.5-alpha.2 <5",
+    "@deepseek-ai/dsh-typert-protocol": ">=0.2.1-alpha.3 <0.4"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-typert-protocol": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "4.0.5-alpha.2",
